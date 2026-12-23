@@ -1,0 +1,3 @@
+import Review from '../models/Review.js'; import Project from '../models/Project.js';
+export async function create(req,res){const p=await Project.findById(req.body.project);if(!p||p.status!=='completed')return res.status(400).json({message:'Project must be completed'});if(!p.members.some(x=>String(x)===String(req.user._id)))return res.status(403).json({message:'Only members can review'});const r=await Review.create({project:p._id,user:req.user._id,rating:req.body.rating,comment:req.body.comment});res.status(201).json(r)}
+export const list=async(req,res)=>res.json(await Review.find({project:req.params.projectId}).populate('user','name').sort('-createdAt'));

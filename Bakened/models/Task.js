@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const s=new mongoose.Schema({project:{type:mongoose.Schema.Types.ObjectId,ref:'Project',required:true},title:{type:String,required:true},description:String,assignedTo:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},priority:{type:String,enum:['LOW','MEDIUM','HIGH'],default:'MEDIUM'},deadline:Date,status:{type:String,enum:['TODO','IN_PROGRESS','COMPLETED'],default:'TODO'},attachment:String,completedAt:Date},{timestamps:true});export default mongoose.model('Task',s);

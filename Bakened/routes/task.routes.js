@@ -1,0 +1,1 @@
+import {Router} from 'express';import {protect,roles} from '../middleware/auth.js';import * as c from '../controllers/task.controller.js';const r=Router();r.get('/project/:projectId',protect,c.list);r.post('/',protect,roles('manager','admin'),c.create);r.patch('/:id',protect,c.update);r.delete('/:id',protect,roles('manager','admin'),c.remove);export default r;

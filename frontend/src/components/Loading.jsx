@@ -1,0 +1,1 @@
+import React from"react";export default function Loading({text="Loading…"}){return <div className="inline-loader"><span className="spinner-border spinner-border-sm"/> {text}</div>}

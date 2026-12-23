@@ -1,0 +1,3 @@
+import React from"react";import{Navigate,Outlet}from"react-router-dom";import{useAuth}from"./context/AuthContext";
+export function Protected(){const{loading,isAuthenticated}=useAuth();if(loading)return <div className="screen-loader">Loading ImpactHub…</div>;return isAuthenticated?<Outlet/>:<Navigate to="/login" replace/>}
+export function RoleRoute({roles,children}){const{user}=useAuth();return roles.includes(user?.role)?children:<Navigate to="/" replace/>}

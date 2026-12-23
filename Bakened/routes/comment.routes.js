@@ -1,0 +1,1 @@
+import {Router} from 'express';import {protect} from '../middleware/auth.js';import * as c from '../controllers/comment.controller.js';const r=Router();r.get('/project/:projectId',protect,c.list);r.post('/',protect,c.create);r.delete('/:id',protect,c.remove);export default r;

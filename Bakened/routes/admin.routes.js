@@ -1,0 +1,1 @@
+import {Router} from 'express';import {protect,roles} from '../middleware/auth.js';import * as c from '../controllers/admin.controller.js';const r=Router();r.use(protect,roles('admin'));r.get('/users',c.users);r.get('/projects',c.projects);r.get('/stats',c.stats);r.patch('/projects/:id',c.projectDecision);r.patch('/users/:id/suspend',c.suspend);export default r;

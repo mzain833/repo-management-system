@@ -1,0 +1,1 @@
+import {Router} from 'express';import {protect} from '../middleware/auth.js';import * as c from '../controllers/user.controller.js';const r=Router();r.get('/leaderboard',c.leaderboard);r.patch('/profile',protect,c.profile);export default r;

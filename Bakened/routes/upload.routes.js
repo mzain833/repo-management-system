@@ -1,0 +1,1 @@
+import {Router} from 'express';import upload from '../middleware/upload.js';import {protect} from '../middleware/auth.js';const r=Router();r.post('/',protect,upload.single('file'),(req,res)=>{if(!req.file)return res.status(400).json({message:'File required'});res.status(201).json({url:`/uploads/${req.file.filename}`,filename:req.file.filename})});export default r;

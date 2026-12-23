@@ -1,0 +1,716 @@
+IMPACTHUB — UI/UX DESIGN & FRONTEND IMPLEMENTATION SPECIFICATION Based
+on: Saylani Community Impact Platform — Hackathon Challenge Product:
+ImpactHub — Community Projects & Volunteer Management Platform
+
+==================================================================== 1.
+PRODUCT GOAL
+====================================================================
+
+Build a polished, trustworthy, modern community-impact platform where
+students and volunteers discover community projects, join teams,
+complete assigned tasks, communicate, track their contributions, and see
+the impact they create.
+
+The product combines: - Project management - Volunteer recruitment and
+participation - Community discussion - Role-based dashboards -
+Notifications - Impact scores, points and leaderboards - Reviews and
+file uploads
+
+The UI must feel like a premium, well-designed SaaS product: clean,
+calm, confident, accessible and easy to use. It must not look like a
+generic admin template.
+
+IMPORTANT: - Build the responsive layout and grid system before styling
+individual pages. - All pages must work on desktop, tablet and mobile. -
+No text, cards, menus, tables, charts, modals or buttons may overlap or
+be clipped. - Use consistent spacing, typography, colors, component
+styles and interaction patterns. - Prioritize clarity and usability over
+decoration.
+
+==================================================================== 2.
+VISUAL DIRECTION
+====================================================================
+
+Design concept: “ImpactHub — Modern Community SaaS”
+
+Visual personality: - Professional and elegant - Bright, clean and
+welcoming - Community-focused and optimistic - Premium but not flashy -
+Information-dense only where necessary - Strong hierarchy and generous
+whitespace
+
+Recommended theme: Use a light interface as the primary theme. A
+community platform should feel welcoming and accessible. Use deep navy
+for structure, teal/emerald for positive impact, and a restrained warm
+accent for highlights.
+
+Avoid: - Large gold gradients or excessive luxury styling - Neon
+colors - Too many shadows - Heavy glassmorphism - Low-contrast grey
+text - Different border radii on every component - Excessive animation -
+Huge empty hero areas that push useful content below the fold - Random
+colors for charts and statuses
+
+==================================================================== 3.
+COLOR SYSTEM
+====================================================================
+
+Use these exact design tokens consistently. If the brand already has
+official Saylani colors/assets, use approved brand assets and adapt the
+accent tokens while preserving contrast.
+
+CORE: App background: #F6F8FA Main surface: #FFFFFF Subtle surface:
+#F0F4F6 Sidebar background: #102A35 Sidebar hover: #1B3B47 Primary navy:
+#173B4A Primary teal: #0F766E Primary teal hover: #0B625C Soft teal
+background: #E7F5F2 Warm accent: #D99A45 Warm soft background: #FFF4E5
+
+TEXT: Main text: #17252D Secondary text: #5E6D75 Muted text: #849199
+Text on dark: #F7FAFB Disabled text: #A8B1B6
+
+BORDERS: Default border: #E3E9EC Strong border: #D3DDE1 Focus ring:
+#77BDB5
+
+STATUS: Success: #16845B Success background: #E8F6EF Warning: #A96812
+Warning background: #FFF4DF Danger: #C34444 Danger background: #FCECEC
+Info: #2867A5 Info background: #EAF2FC
+
+COLOR USAGE: - Teal: primary actions, active navigation, links, progress
+and positive impact. - Navy: sidebar, headings where appropriate, strong
+structural elements. - Warm accent: small highlights, featured impact,
+selected badges only. - Green: approved/completed/success. - Amber:
+pending/in progress/attention. - Red: rejected, destructive actions and
+errors. - Never communicate status by color alone; always include a
+label or icon. - Maintain readable contrast for all text, including
+muted labels.
+
+CSS VARIABLES: –color-bg: #F6F8FA; –color-surface: #FFFFFF;
+–color-surface-soft: #F0F4F6; –color-sidebar: #102A35;
+–color-sidebar-hover: #1B3B47; –color-primary: #0F766E;
+–color-primary-hover: #0B625C; –color-text: #17252D;
+–color-text-secondary: #5E6D75; –color-muted: #849199; –color-border:
+#E3E9EC; –color-accent: #D99A45; –radius-sm: 8px; –radius-md: 12px;
+–radius-lg: 16px; –radius-xl: 20px;
+
+==================================================================== 4.
+TYPOGRAPHY
+====================================================================
+
+Recommended fonts: - Headings: Manrope - Body and UI: Inter - Use a
+reliable sans-serif fallback.
+
+Typography scale: - Page title: 28–32px desktop, 24–26px mobile; weight
+700 - Section heading: 18–20px; weight 650/700 - Card title: 15–17px;
+weight 600 - Body: 14–16px; weight 400 - Supporting text: 13–14px -
+Labels: 12–13px; weight 500 - KPI number: 28–34px desktop, 24–28px
+mobile; weight 700
+
+Rules: - Use sentence case, not all caps, for page titles and buttons. -
+Keep line height around 1.45–1.6 for body text. - Do not use more than 3
+font weights on one page. - Long project titles and names must wrap
+naturally. - Use tabular numbers for analytics/KPI values when possible.
+
+==================================================================== 5.
+GRID SYSTEM — BUILD THIS FIRST
+====================================================================
+
+Use a responsive 12-column grid for the main desktop content. The layout
+must be fluid and must not depend on fixed pixel widths for content
+cards.
+
+GLOBAL LAYOUT: - Desktop app shell: sidebar + flexible content area. -
+Sidebar width: 248px expanded; 76px collapsed if collapse behavior is
+implemented. - Main content: min-width: 0; width: 100%. - Main page
+horizontal padding: 32px desktop, 24px tablet, 16px mobile. - Main
+content max-width: 1600px; center it on very wide screens. - Standard
+grid gap: 20–24px desktop, 16px tablet, 12px mobile. - Use box-sizing:
+border-box globally. - Every flex/grid child that contains long content
+must have min-width: 0.
+
+BREAKPOINTS: - Small mobile: 320px–374px - Mobile: 375px–767px - Tablet:
+768px–1023px - Small desktop: 1024px–1279px - Desktop: 1280px–1535px -
+Wide desktop: 1536px and above
+
+GRID BEHAVIOR: - Desktop: 12 columns. - Tablet: 8 columns or responsive
+2-column layouts. - Mobile: 4 columns or a single-column stack for
+primary content. - KPI cards: 4 across on wide desktop; 2 across on
+tablet; 1 or 2 across on mobile depending on available width. - Main +
+side panel: 8/4 or 7/5 columns desktop; stack vertically on mobile. -
+Project cards: 3 across wide desktop; 2 across tablet; 1 across
+mobile. - Forms: 2 columns desktop for related short fields; 1 column
+mobile. - Charts: 2 columns desktop where readable; 1 column mobile. -
+Kanban: horizontal scroll container on small screens, with each column
+having a sensible minimum width. Do not shrink cards until text becomes
+unreadable. - Tables: use responsive card/list presentation on narrow
+mobile, or a clearly contained horizontal scroll region. Never cause the
+whole page to overflow horizontally.
+
+GRID IMPLEMENTATION RULES: - Use CSS Grid for page content and card
+grids. - Use Flexbox for rows, toolbars and aligned controls. - Avoid
+absolute positioning for primary layout. - Do not set fixed heights on
+cards containing variable text. - Use minmax(0, 1fr) for flexible grid
+columns. - Use min-width: 0 and overflow-wrap: anywhere for long emails,
+IDs and URLs. - Use responsive gaps and padding with CSS clamp() where
+useful. - Use aspect-ratio for image regions instead of arbitrary fixed
+image heights. - Use sticky positioning only where it does not cover
+content.
+
+GLOBAL CSS SAFETY: , ::before, *::after { box-sizing: border-box; }
+
+html, body, #root { width: 100%; min-height: 100%; margin: 0; }
+
+body { overflow-x: hidden; }
+
+img, svg, video, canvas { max-width: 100%; }
+
+.page-content, .card, .grid-child, .flex-child { min-width: 0; }
+
+Do not use overflow-x: hidden as a way to hide broken layouts. Fix the
+actual width/overflow issue first.
+
+==================================================================== 6.
+APP SHELL AND NAVIGATION
+====================================================================
+
+Create a consistent application shell for all authenticated roles.
+
+DESKTOP: - Fixed or sticky left sidebar, 248px wide. - Topbar in the
+content area, approximately 68–76px high. - Main content scrolls
+independently only if this does not create nested-scroll confusion. -
+Sidebar logo and ImpactHub brand at top. - Role-aware navigation
+items. - Active item uses a soft teal background, clear icon and text. -
+Sidebar footer includes user profile and logout.
+
+MOBILE: - Sidebar becomes a slide-out drawer. - Add a visible menu
+button in the topbar. - Drawer opens above a dimmed overlay. - Close
+drawer after navigation. - Prevent background page scrolling while
+drawer is open. - Ensure drawer can be closed by close button and Escape
+key. - Do not show desktop sidebar and mobile drawer simultaneously.
+
+TOPBAR: - Breadcrumb or page title - Search when relevant - Notification
+button with unread count - User avatar and profile menu - Responsive
+menu button on mobile
+
+NAVIGATION GROUPS: Common: - Overview - Discover Projects - My
+Projects - My Tasks - Notifications - Profile
+
+Project Manager: - Manager Overview - My Projects - Applications - Task
+Board - Team / Members - Project Analytics
+
+Admin: - Admin Overview - Users - All Projects - Project Approvals -
+Reports - Platform Analytics
+
+Only show navigation items the current role is allowed to access.
+
+==================================================================== 7.
+USER ROLES AND REQUIRED FRONTEND AREAS
+====================================================================
+
+The challenge defines three roles: 1. Student / Volunteer 2. Project
+Manager 3. Admin
+
+The interface must clearly reflect the active role. Build shared
+components but role-specific dashboards and navigation.
+
+STUDENT / VOLUNTEER: - Register and login - Create/edit profile - Browse
+and search projects - Filter projects by category, location and status -
+Filter by required skills and date - Sort newest, oldest, most
+volunteers and nearest deadline - Apply to join a project - See joined
+projects - View assigned tasks - Update task status: TODO, IN_PROGRESS,
+COMPLETED - Comment and reply on projects - Receive notifications - View
+contribution statistics - View points, impact and leaderboard - Review
+completed projects
+
+PROJECT MANAGER: - Create, edit and delete own projects - View volunteer
+applications - Approve/reject applications - Assign tasks and
+deadlines - Track project progress - Add project updates - View project
+analytics - Manage project members - View comments and discussions
+
+ADMIN: - View all users - View all projects - Approve/reject submitted
+projects - Suspend users - Remove projects - View platform statistics -
+View reports
+
+Frontend route guards and role-based navigation should match the backend
+authorization. Hiding a menu item is not a substitute for backend
+authorization.
+
+==================================================================== 8.
+AUTHENTICATION SCREENS
+====================================================================
+
+Create: - Login - Registration - Forgot password only if supported by
+backend - Role-aware redirect after login
+
+REGISTRATION FIELDS FROM CHALLENGE: - Name - Email - Password - Phone -
+City - Skills - Profile picture
+
+FORM DESIGN: - Clear labels above fields - Helpful placeholders - Inline
+validation messages - Required indicators - Password visibility toggle -
+Skill selection as removable chips - Profile picture preview and upload
+state - Primary submit button with loading state - Link to login -
+Terms/privacy text only if actual policies exist
+
+Desktop: - Centered form panel or split layout with a restrained
+community image/illustration. Mobile: - Single column, full-width form
+with 16px side padding. - No horizontal form rows on narrow screens.
+
+Never show fake successful authentication. Display API errors clearly.
+
+==================================================================== 9.
+STUDENT DASHBOARD
+====================================================================
+
+Purpose: show the student’s activity, contribution and next useful
+action.
+
+HEADER: - Greeting with user’s name - Short welcome message - Primary
+CTA: Explore Projects
+
+KPI CARDS: - Projects Joined - Tasks Completed - Hours Contributed -
+Projects Completed
+
+CHARTS / INSIGHTS: - Task completion progress - Project
+participation/progress - Contribution activity over time if data is
+available
+
+OTHER SECTIONS: - Current projects - Upcoming task deadlines - Recent
+notifications/activity - Contribution points - Leaderboard preview -
+Suggested projects
+
+Use realistic sample data only during UI development and clearly replace
+it with API data later. Do not imply sample values are real.
+
+==================================================================== 10.
+PROJECT DISCOVERY PAGE
+====================================================================
+
+Purpose: help students find relevant community projects.
+
+PAGE HEADER: - Title: Discover Projects - Description - Search input -
+Optional view toggle only if both views are implemented
+
+FILTERS: - Category - Location - Status - Required skills - Date
+
+SORT: - Newest - Oldest - Most Volunteers - Nearest Deadline
+
+PROJECT CARD CONTENT: - Project image with consistent aspect ratio -
+Category label - Project title - Short description (clamped to 2–3
+lines) - Location - Start/end date or deadline - Volunteer count /
+required volunteers - Progress or recruitment status where relevant -
+Required skills as compact chips - View Details action - Apply Now
+action if eligible
+
+CARD DESIGN: - White surface - 1px subtle border - 14–16px radius -
+Consistent image ratio - Consistent internal spacing - Hover: slight
+border/accent change and subtle elevation - No dramatic scale animation
+
+RESPONSIVE: - 3 columns on wide desktop - 2 columns on tablet - 1 column
+on mobile - Filters become a filter drawer or stacked controls on
+mobile. - Search must remain full-width and usable. - Filter chips may
+wrap; they must never push the viewport wider.
+
+STATES: - Loading skeleton cards - No projects found - API error with
+retry - Empty search result with clear filters action - Application
+pending/already applied state
+
+==================================================================== 11.
+PROJECT DETAILS PAGE
+====================================================================
+
+Include: - Cover image - Project title and category - Project status -
+Location - Start date and end date - Description - Required skills -
+Volunteer count and required volunteers - Project manager information if
+available - Apply Now / Application Pending / Joined state - Project
+progress - Discussion section - Members section if access permits -
+Project updates - Impact score after completion - Reviews after
+completion
+
+Keep the main information in a readable content column. Put apply/status
+summary in a side card on desktop. Stack the side card below or above
+the main content on mobile.
+
+Do not let the apply card overlap the project description. Avoid sticky
+side panels on small screens.
+
+==================================================================== 12.
+VOLUNTEER APPLICATIONS — MANAGER
+====================================================================
+
+Create an applications management page.
+
+Display: - Applicant name and avatar - Skills - City - Applied project -
+Application date - Status: Pending, Approved, Rejected - View profile -
+Approve - Reject
+
+Provide: - Search - Project filter - Status filter - Pagination or load
+more - Confirmation before decisions where appropriate - Success/error
+feedback
+
+On mobile, display each application as a stacked card rather than
+squeezing all columns into a table.
+
+Prevent duplicate applications in the UI where application state is
+known. Backend must enforce this too.
+
+==================================================================== 13.
+PROJECT MANAGEMENT — MANAGER
+====================================================================
+
+Create a project list with: - Project title and image - Category -
+Location - Status - Volunteer count - Progress - Deadline - Actions
+
+Actions: - View - Edit - Delete (confirmation required) - Manage
+members - View analytics
+
+Project creation/edit form fields: - Project Title - Description -
+Category - Location - Start Date - End Date - Required Volunteers -
+Skills Required - Project Image
+
+Form UX: - Group related fields into sections. - Use a two-column grid
+on desktop where suitable. - Use one column on mobile. - Use clear field
+labels and validation. - Provide image preview, upload progress and
+remove/replace action. - Show date constraints and errors. - Do not use
+placeholder text as the only label.
+
+==================================================================== 14.
+TASK MANAGEMENT AND KANBAN BOARD
+====================================================================
+
+Task fields: - Task title - Description if supported - Assigned member -
+Priority: Low, Medium, High, Urgent - Deadline - Status: TODO,
+IN_PROGRESS, COMPLETED - Attachments if supported
+
+STUDENT TASK VIEW: - My tasks list - Project name - Priority - Due
+date - Current status - Update status action - Attachment/evidence
+upload if supported
+
+MANAGER KANBAN: Three columns: - TODO - IN PROGRESS - COMPLETED
+
+Each task card: - Task title - Project or task context - Assignee -
+Priority - Deadline - Attachment indicator if present
+
+KANBAN RESPONSIVENESS: - Desktop: 3 columns side by side. - Tablet: 2
+columns if there is enough width, otherwise horizontal scroll. - Mobile:
+horizontal scroll with visible column headers and a clear scroll hint,
+or a mobile status-tab layout. - Give each column a minimum readable
+width. - Keep horizontal scrolling inside the board only, not on the
+entire page. - If drag-and-drop is implemented, provide a
+keyboard-accessible alternative or status menu.
+
+==================================================================== 15.
+PROJECT DISCUSSION
+====================================================================
+
+Each project has a discussion area.
+
+Features: - Post a comment - Reply to a comment - Delete own comment -
+Show author avatar/name - Show timestamp - Show reply count - Optional
+real-time updates if Socket.IO is implemented
+
+DESIGN: - Readable message width - Clear visual separation between
+comments - Reply indentation limited to a sensible level - Composer
+pinned only if it does not cover messages or mobile keyboard - Long
+messages wrap correctly - Empty discussion state with a helpful prompt -
+Loading and error states
+
+Do not display a delete action on comments the current user does not
+own.
+
+==================================================================== 16.
+NOTIFICATIONS
+====================================================================
+
+Notification examples from challenge: Student: - Application approved -
+New task assigned - Task deadline tomorrow - Someone commented on
+project
+
+Manager: - New volunteer application - Task completed - New project
+comment
+
+Admin: - New project submitted for approval
+
+UI: - Notification bell with unread count - Notification list or page -
+Clear unread/read distinction - Timestamp - Notification type icon -
+Click-through destination where available - Mark as read / mark all as
+read if supported - Empty state
+
+Use concise notification copy. Do not rely only on color to indicate
+unread state.
+
+==================================================================== 17.
+ROLE DASHBOARDS
+====================================================================
+
+PROJECT MANAGER DASHBOARD: KPI cards: - Total Projects - Active
+Projects - Total Volunteers - Pending Applications - Completed Tasks
+
+Additional sections: - Project progress list - Recent applications -
+Upcoming deadlines - Recent task activity - Project analytics
+
+Project progress examples in challenge: - Clean Rawalpindi — 75% - Food
+Distribution — 45% - Education Drive — 90%
+
+ADMIN DASHBOARD: KPI cards: - Total Users - Total Projects - Active
+Projects - Completed Projects - Total Volunteers - Pending Projects
+
+Charts: - Users by Role: Students, Managers, Admins - Projects by
+Category: Education, Environment, Health, Technology
+
+Admin sections: - Projects awaiting approval - Recent users - Platform
+activity - Reports overview
+
+Charts must have: - Responsive sizing - Clear legends - Tooltips -
+Accessible labels - Empty state when there is no data - Consistent color
+mapping
+
+Do not make charts so decorative that they become hard to read.
+
+==================================================================== 18.
+IMPACT SCORE, POINTS AND LEADERBOARD
+====================================================================
+
+The challenge gives an example Impact Score formula: Volunteers × Tasks
+Completed × Completion Percentage
+
+The team may define its own formula. Do not hard-code the example as
+final business logic unless the backend uses it.
+
+Display: - Project Impact Score - Top Contributors - Volunteer points -
+Rank - User name/avatar - Points earned
+
+Challenge point examples: - Join project: +10 - Complete task: +20 -
+Complete project: +100 - Help another member: +15 - Receive positive
+review: +25
+
+Leaderboard: - Clear ranking - Top three visual emphasis - User
+avatar/name - Points - Responsive list layout
+
+Do not imply points are earned until confirmed by backend data.
+
+==================================================================== 19.
+PROJECT REVIEWS
+====================================================================
+
+After project completion, members can rate the project.
+
+UI: - Star rating input (1–5) - Review comment - Submit review - Average
+rating - Review list
+
+Manager view: - Average rating (example in challenge: 4.7/5) - Review
+comments
+
+Show review form only when user is eligible according to backend rules.
+Prevent duplicate review UI if a review already exists.
+
+==================================================================== 20.
+FILE UPLOADS
+====================================================================
+
+Upload types: - Profile picture - Project image - Task attachments -
+Project completion evidence
+
+Upload component requirements: - Click-to-select - Drag-and-drop area
+where suitable - File name and size - Preview for supported image
+types - Upload progress - Success/error state - Remove/replace action -
+Accepted file types and max size from backend configuration
+
+Mobile: - Upload area must fit the viewport. - Buttons must be
+touch-friendly. - Do not rely on drag-and-drop as the only upload
+method.
+
+Never show a fake upload success state.
+
+==================================================================== 21.
+COMPONENT DESIGN RULES
+====================================================================
+
+BUTTONS: - Primary: teal fill, white text - Secondary: white/soft
+surface, subtle border - Tertiary: text button - Danger: red treatment
+for destructive actions - Height: generally 40–44px - Mobile touch
+target: at least 44px - Include disabled, loading, hover and focus
+states
+
+CARDS: - Surface white - Border #E3E9EC - Radius 14–16px - Padding
+20–24px desktop, 16px mobile - Subtle shadow only where useful - Avoid
+nesting too many cards inside cards
+
+INPUTS: - Height 44–48px - Clear label - Visible focus ring - Error text
+below input - Consistent radius - Full width within grid cell
+
+BADGES: - Compact and readable - Soft background + darker text - Always
+include text label - Use consistent semantic colors
+
+TABLES: - Clear header row - Adequate row height - Aligned numeric
+columns - Actions grouped consistently - Responsive mobile card
+transformation or contained scroll
+
+MODALS: - Centered on desktop - Full-height or bottom-sheet style on
+mobile when appropriate - Max width around 560px for normal forms -
+Internal scrolling for long content - Never exceed viewport height -
+Keep footer actions visible without covering fields
+
+DROPDOWNS: - Align to trigger - Keep within viewport - Use sensible max
+height and internal scroll - Close on Escape and outside click
+
+==================================================================== 22.
+MOTION AND INTERACTION
+====================================================================
+
+Use subtle motion only: - 150–220ms transitions - Small hover
+elevation - Soft opacity/position transitions for menus and dialogs -
+Skeleton shimmer only if it does not distract - Respect
+prefers-reduced-motion
+
+Avoid: - Bouncing cards - Constant movement - Large zoom effects - Long
+page transition animations - Motion that delays user actions
+
+Every visible control must work: - Navigation links navigate - Search
+filters actual displayed results/API data - Filters update results -
+Sort changes order - Buttons perform their advertised actions - Menus
+open and close - Forms validate and submit - Modals close correctly -
+Loading, empty and error states exist
+
+Do not include decorative controls that do nothing.
+
+==================================================================== 23.
+RESPONSIVE AND NO-OVERLAP ACCEPTANCE RULES
+====================================================================
+
+Test at these viewport widths: - 320px - 360px - 375px - 390px - 430px -
+768px - 820px - 1024px - 1280px - 1440px - 1920px
+
+At every width verify: - No horizontal page scrolling - No overlapping
+text or buttons - No clipped headings - No cards wider than their
+container - No broken grid columns - No overflowing badges or chips - No
+menu hidden behind dialogs - No modal extending beyond viewport - No
+chart labels cut off - No table actions inaccessible - No input wider
+than its parent - No fixed-height card clipping content - No avatar/name
+collision - No footer covering content - No mobile keyboard covering
+form actions
+
+TEXT SAFETY: - Long titles wrap. - Emails and URLs can break safely. -
+Buttons use sensible labels and may wrap only when designed to. - Use
+line clamping only for previews, never to hide important details. - Use
+tooltips for truncated secondary data only; important content must
+remain accessible.
+
+LAYOUT SAFETY: - Avoid fixed widths for main content. - Avoid absolute
+positioning for layout. - Avoid negative margins as a responsive fix. -
+Avoid setting body width to a fixed pixel value. - Use minmax(0, 1fr) in
+CSS Grid. - Use min-width: 0 in nested flex/grid children. - Use
+overflow-x: auto only for intentionally scrollable regions such as
+Kanban or wide data tables.
+
+ACCESSIBILITY: - Keyboard navigation - Visible focus indicators -
+Semantic headings - Form labels - Accessible dialog behavior -
+Sufficient color contrast - Alt text for meaningful images - Buttons
+with accessible names - Status not indicated by color alone
+
+==================================================================== 24.
+FRONTEND FOLDER STRUCTURE
+====================================================================
+
+Suggested structure:
+
+src/ assets/ components/ layout/ AppShell Sidebar MobileDrawer Topbar
+PageContainer common/ Button Input Select Badge Modal ConfirmDialog
+Avatar EmptyState ErrorState Skeleton Pagination SearchInput
+FileUploader dashboard/ StatCard ProgressCard ActivityFeed
+AnalyticsChart projects/ ProjectCard ProjectGrid ProjectFilters
+ProjectForm ProjectHeader ProjectMembers ProjectDiscussion applications/
+ApplicationCard ApplicationTable tasks/ TaskCard TaskColumn KanbanBoard
+notifications/ NotificationItem pages/ auth/ Login Register student/
+StudentDashboard DiscoverProjects ProjectDetails MyProjects MyTasks
+StudentProfile Leaderboard manager/ ManagerDashboard ManagerProjects
+CreateProject EditProject Applications ManagerTaskBoard ProjectAnalytics
+admin/ AdminDashboard Users AllProjects ProjectApprovals Reports shared/
+Notifications Settings NotFound routes/ AppRoutes ProtectedRoute
+RoleRoute services/ api authService projectService applicationService
+taskService notificationService uploadService hooks/ context/ utils/
+styles/ tokens.css globals.css App.jsx main.jsx
+
+Use the exact file extensions and naming conventions consistently. Do
+not create every file in advance if it is not needed; keep the
+architecture maintainable.
+
+==================================================================== 25.
+FRONTEND DATA AND API INTEGRATION
+====================================================================
+
+The challenge expects a MERN or Next.js + MongoDB solution. Frontend
+should communicate with backend through REST APIs.
+
+Requirements: - Central Axios instance - Environment-based API base
+URL - Attach JWT token securely according to the chosen auth approach -
+Handle 401 and 403 responses - Show API loading/error/empty states -
+Avoid duplicate requests where possible - Refresh displayed data after
+create/update/delete actions - Do not put secrets in frontend
+environment variables - Never trust the role stored only in client
+state; backend must authorize every protected API
+
+If backend endpoints are not ready: - Use a clearly separated mock
+service layer. - Keep mock data out of page components. - Mark mock
+values as development-only. - Make it easy to replace mocks with real
+API calls.
+
+==================================================================== 26.
+IMPLEMENTATION ORDER
+====================================================================
+
+Implement in this order:
+
+PHASE 1 — FOUNDATION 1. Set up fonts and global design tokens. 2. Build
+responsive app shell. 3. Build desktop sidebar and mobile drawer. 4.
+Build topbar. 5. Implement 12-column desktop grid and responsive
+breakpoints. 6. Verify no-overlap behavior at all target widths.
+
+PHASE 2 — SHARED UI 1. Buttons 2. Inputs and selects 3. Cards 4. Badges
+5. Modals 6. Tables 7. Empty/loading/error states 8. Toasts and
+notifications
+
+PHASE 3 — CORE USER FLOWS 1. Login and registration 2. Role-aware
+navigation 3. Student dashboard 4. Project discovery 5. Project details
+and apply flow 6. My projects and tasks
+
+PHASE 4 — MANAGER FLOWS 1. Manager dashboard 2. Project create/edit 3.
+Volunteer applications 4. Task assignment 5. Kanban board 6. Project
+analytics
+
+PHASE 5 — ADMIN FLOWS 1. Admin dashboard 2. User management 3. Project
+approvals 4. Reports and platform statistics
+
+PHASE 6 — COMMUNITY FEATURES 1. Project discussion 2. Notifications 3.
+Impact score and points 4. Leaderboard 5. Project reviews 6. File
+uploads
+
+PHASE 7 — QUALITY ASSURANCE 1. Test every route and role. 2. Test every
+form and action. 3. Test all loading, empty and error states. 4. Test
+all responsive widths. 5. Check browser console and network errors. 6.
+Verify no overlap, clipping or unintended page overflow. 7. Verify
+keyboard and accessibility basics. 8. Replace all mock data with backend
+data before production.
+
+==================================================================== 27.
+FINAL QUALITY CHECKLIST
+====================================================================
+
+[ ] Design tokens are centralized. [ ] Responsive grid is implemented
+before page layouts. [ ] Desktop, tablet and mobile layouts are
+complete. [ ] No horizontal page overflow. [ ] No overlapping
+components. [ ] No clipped text or inaccessible controls. [ ] Sidebar
+works on desktop and mobile. [ ] Navigation is role-aware. [ ] Student,
+Manager and Admin dashboards are distinct. [ ] Project discovery search,
+filters and sort work. [ ] Project details and application states work.
+[ ] Manager can review applications in the UI. [ ] Project forms
+validate correctly. [ ] Task status and Kanban layouts work. [ ]
+Discussion supports comments and replies. [ ] Notifications show
+read/unread states. [ ] Impact score and leaderboard use real data. [ ]
+Reviews are shown only when eligible. [ ] Upload components show real
+upload states. [ ] Every button has a real action. [ ] Loading, empty
+and error states are designed. [ ] Keyboard focus is visible. [ ] Color
+contrast is readable. [ ] No console errors. [ ] No broken routes. [ ]
+All target viewport widths are tested.
+
+FINAL DESIGN STANDARD: ImpactHub should look like a carefully crafted,
+production-quality community SaaS platform. The design must be clean,
+elegant, trustworthy and consistent. The responsive grid must be the
+foundation of every page. The interface must remain stable at narrow
+mobile widths with no overlapping, clipping or accidental horizontal
+scrolling.

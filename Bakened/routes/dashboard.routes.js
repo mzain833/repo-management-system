@@ -1,0 +1,1 @@
+import {Router} from 'express';import {protect,roles} from '../middleware/auth.js';import * as c from '../controllers/dashboard.controller.js';const r=Router();r.get('/student',protect,roles('student'),c.student);r.get('/manager',protect,roles('manager'),c.manager);r.get('/admin',protect,roles('admin'),c.admin);export default r;
