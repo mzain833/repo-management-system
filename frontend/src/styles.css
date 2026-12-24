@@ -29,9 +29,9 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
-  --shadow-sm: 0 2px 8px rgba(16, 42, 53, .04);
-  --shadow-card: 0 8px 24px rgba(16, 42, 53, .045);
-  --shadow-float: 0 20px 50px rgba(16, 42, 53, .12);
+  --shadow-sm: 0 2px 10px rgba(16, 42, 53, .05);
+  --shadow-card: 0 10px 30px rgba(16, 42, 53, .06);
+  --shadow-float: 0 24px 60px rgba(16, 42, 53, .14);
   --font-heading: 'Manrope', 'DM Sans', sans-serif;
   --font-body: 'DM Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -642,20 +642,29 @@ label .form-control, label .form-select { margin-top: 7px; }
   .notification-row { gap: 11px; padding: 15px 13px; }
   .empty-card { padding: 25px 18px; }
 }
+@media (max-width: 480px) {
+  .container, .container-fluid { padding-left: 14px; padding-right: 14px; }
+  h1 { font-size: clamp(1.5rem, 7vw, 1.85rem) !important; }
+  h2 { font-size: clamp(1.3rem, 6vw, 1.6rem) !important; }
+  .btn { min-height: 40px; padding: 8px 12px; font-size: .85rem; }
+  .impact-hero { padding: 36px 0 40px; }
+  .impact-hero-title { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .hero-dashboard-wrap { padding: 8px; border-radius: 14px; }
+  .impact-score-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .showcase-side-grid { grid-template-columns: 1fr; }
+  .mini-project-card { padding: 11px; }
+  .topbar { padding: 0 10px; }
+  .content { padding: 16px 10px 28px; }
+}
+
 @media (max-width: 374px) {
-  .content { padding-right: 12px; padding-left: 12px; }
-  .topbar { padding-right: 10px; padding-left: 10px; }
-  .topbar-heading h1 { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mobile-menu { width: 35px; height: 35px; }
-  .notification-button { width: 35px; height: 35px; }
-  .avatar-topbar { width: 31px; height: 31px; }
-  .impact-hero-title { font-size: 2.25rem; }
-  .impact-score-card { padding: 14px; }
-  .score-circle { width: 70px; height: 70px; flex-basis: 70px; }
-  .score-circle > div { width: 57px; height: 57px; }
-  .mini-stats { gap: 5px; }
-  .mini-stats strong { font-size: .87rem; }
-  .mini-stats span { font-size: .57rem; }
+  body { font-size: 13.5px; }
+  .content { padding-right: 8px; padding-left: 8px; }
+  .topbar { padding-right: 8px; padding-left: 8px; }
+  .topbar-heading h1 { max-width: 130px; font-size: .85rem !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-menu, .notification-button { width: 33px; height: 33px; }
+  .impact-hero-title { font-size: 1.95rem !important; }
+  .auth-card { padding: 18px 14px; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

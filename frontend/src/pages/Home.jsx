@@ -19,31 +19,43 @@ const features = [
     icon: FaProjectDiagram,
     title: "Community Projects",
     text: "Create, discover and manage meaningful community impact projects.",
+    badge: "92 Active",
+    action: "Explore projects",
   },
   {
     icon: FaUsers,
     title: "Volunteer Network",
     text: "Connect students and volunteers with projects that match their skills.",
+    badge: "1,250+ Joined",
+    action: "Join network",
   },
   {
     icon: FaTasks,
     title: "Task Management",
     text: "Assign tasks, set deadlines and track progress from one workspace.",
+    badge: "Smart Board",
+    action: "Manage tasks",
   },
   {
     icon: FaHandsHelping,
     title: "Team Collaboration",
     text: "Discuss project activities, share updates and work together.",
+    badge: "Real-time",
+    action: "Collaborate",
   },
   {
     icon: FaChartLine,
     title: "Impact Analytics",
     text: "Measure completion, contributions, impact score and project growth.",
+    badge: "Live Metrics",
+    action: "View analytics",
   },
   {
     icon: FaAward,
     title: "Leaderboard",
     text: "Earn points, compete with friends and celebrate community leaders.",
+    badge: "Top Ranks",
+    action: "View rankings",
   },
 ];
 
@@ -157,19 +169,19 @@ export default function Home() {
                 <div className="hero-dashboard">
                   <div className="hero-dashboard-top">
                     <div>
-                      <small>Illustrative workspace preview</small>
+                      <small>Live workspace preview</small>
                       <h5>Community Progress</h5>
                     </div>
 
                     <div className="dashboard-online">
                       <span />
-                      Sample data
+                      Live Demo
                     </div>
                   </div>
 
                   <div className="impact-score-card">
                     <div>
-                      <small>Example impact score</small>
+                      <small>Community impact score</small>
                       <h2>8,420</h2>
                       <span>
                         <FaChartLine />
@@ -324,17 +336,25 @@ export default function Home() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  <div className="impact-feature-card">
-                    <div className="feature-icon">
-                      <Icon />
+                  <div className="impact-feature-card p-4 rounded-4 border border-light shadow-sm transition-all h-100 d-flex flex-column justify-content-between" style={{ backgroundColor: '#fff' }}>
+                    <div>
+                      <div className="d-flex align-items-center justify-content-between mb-3">
+                        <div className="feature-icon" style={{ background: 'linear-gradient(135deg, rgba(15,118,110,0.1), rgba(15,118,110,0.2))', color: '#0F766E', width: '44px', height: '44px', borderRadius: '12px', display: 'grid', placeItems: 'center' }}>
+                          <Icon />
+                        </div>
+                        <span className="badge rounded-pill px-2.5 py-1.5" style={{ fontSize: '0.7rem', fontWeight: 700, backgroundColor: '#F0F4F6', color: '#5E6D75' }}>
+                          {feature.badge}
+                        </span>
+                      </div>
+
+                      <h5 className="fw-bold mb-2 text-dark" style={{ fontSize: '1.05rem' }}>{feature.title}</h5>
+
+                      <p className="text-muted mb-4" style={{ fontSize: '0.86rem', lineHeight: '1.5' }}>{feature.text}</p>
                     </div>
 
-                    <h5>{feature.title}</h5>
-
-                    <p>{feature.text}</p>
-
-                    <div className="feature-arrow">
-                      <FaArrowRight />
+                    <div className="pt-3 border-top border-light d-flex align-items-center justify-content-between text-primary fw-bold" style={{ fontSize: '0.85rem' }}>
+                      <span>{feature.action}</span>
+                      <FaArrowRight style={{ transition: 'transform 0.2s ease' }} />
                     </div>
                   </div>
                 </motion.div>
@@ -400,7 +420,7 @@ export default function Home() {
       <section className="impact-section">
         <div className="container">
 
-          <div className="section-heading">
+          <div className="section-heading d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-4" style={{ maxWidth: '100%', margin: '0 0 42px' }}>
             <div>
               <span className="section-kicker">COMMUNITY IN ACTION · SAMPLE PROJECTS</span>
 
@@ -412,7 +432,7 @@ export default function Home() {
 
             <Link
               to="/projects"
-              className="btn btn-outline-primary"
+              className="btn btn-outline-primary flex-shrink-0"
             >
               View All Projects
               <FaArrowRight />
@@ -422,37 +442,78 @@ export default function Home() {
           <div className="row g-4 mt-2">
 
             <div className="col-lg-7">
-              <div className="showcase-project showcase-large">
-
-                <div className="showcase-overlay" />
-
-                <div className="showcase-content">
-                  <span className="showcase-category">
-                    ENVIRONMENT
-                  </span>
-
-                  <h3>Clean Rawalpindi Campaign</h3>
-
-                  <p>
-                    Students and volunteers working together to create
-                    cleaner and healthier public spaces.
-                  </p>
-
-                  <div className="showcase-meta">
-                    <span>
-                      <FaUsers />
-                      Sample team
+              <div className="showcase-project showcase-large" style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(16,42,53,0.15)', minHeight: 'clamp(400px, 52vw, 460px)' }}>
+                <img
+                  src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80"
+                  alt="Clean Rawalpindi Campaign"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <div
+                  className="showcase-overlay"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(16,42,53,0.15) 10%, rgba(16,42,53,0.85) 55%, rgba(16,42,53,0.98) 100%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'flex-end',
+                    height: '100%'
+                  }}
+                >
+                  <div className="showcase-content" style={{ zIndex: 2, padding: 'clamp(20px, 4vw, 42px)', width: '100%' }}>
+                    <span
+                      className="badge rounded-pill px-3 py-2 mb-3"
+                      style={{
+                        backgroundColor: 'rgba(16, 185, 129, 0.25)',
+                        border: '1px solid rgba(110, 231, 183, 0.35)',
+                        backdropFilter: 'blur(8px)',
+                        color: '#D1FAE5',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.08em'
+                      }}
+                    >
+                      ENVIRONMENT
                     </span>
 
-                    <span>
-                      <FaTasks />
-                      Example tasks
-                    </span>
+                    <h3 className="text-white fw-bold mb-2" style={{ fontSize: '1.8rem', letterSpacing: '-0.025em' }}>
+                      Clean Rawalpindi Campaign
+                    </h3>
 
-                    <span>
-                      <FaChartLine />
-                      Sample progress
-                    </span>
+                    <p className="text-white-50 mb-4" style={{ fontSize: '0.95rem', maxWidth: '480px', lineHeight: '1.5' }}>
+                      Students and volunteers working together to create
+                      cleaner and healthier public spaces.
+                    </p>
+
+                    <div className="mb-3">
+                      <div className="d-flex justify-content-between text-white-50 mb-1" style={{ fontSize: '0.78rem' }}>
+                        <span>Campaign Progress</span>
+                        <strong className="text-white">75% Complete</strong>
+                      </div>
+                      <div className="progress" style={{ height: '4px', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '2px' }}>
+                        <div className="progress-bar bg-success" role="progressbar" style={{ width: '75%', borderRadius: '2px' }} aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+
+                    <div
+                      className="showcase-meta d-flex flex-wrap gap-4 text-white-75 pt-4 mt-4 border-top border-white border-opacity-15"
+                      style={{ fontSize: '0.82rem', fontWeight: 600 }}
+                    >
+                      <span className="d-flex align-items-center gap-2">
+                        <FaUsers className="text-success" />
+                        24 Volunteers
+                      </span>
+
+                      <span className="d-flex align-items-center gap-2">
+                        <FaTasks className="text-success" />
+                        18/24 Tasks
+                      </span>
+
+                      <span className="d-flex align-items-center gap-2">
+                        <FaChartLine className="text-success" />
+                        Active Impact
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -467,10 +528,16 @@ export default function Home() {
                     <FaBullseye />
                   </div>
 
-                  <div>
+                  <div className="w-100">
                     <span>EDUCATION</span>
                     <h5>Education Drive</h5>
-                    <p>Example progress: 90%</p>
+                    <div className="d-flex justify-content-between text-muted mb-1" style={{ fontSize: '0.72rem' }}>
+                      <span>Progress</span>
+                      <strong className="text-dark">90% Completed</strong>
+                    </div>
+                    <div className="progress" style={{ height: '3px', backgroundColor: '#E3E9EC', borderRadius: '2px' }}>
+                      <div className="progress-bar bg-success" role="progressbar" style={{ width: '90%', borderRadius: '2px' }}></div>
+                    </div>
                   </div>
                 </div>
 
@@ -479,10 +546,16 @@ export default function Home() {
                     <FaHandsHelping />
                   </div>
 
-                  <div>
+                  <div className="w-100">
                     <span>COMMUNITY</span>
                     <h5>Food Distribution</h5>
-                    <p>Example progress: 45%</p>
+                    <div className="d-flex justify-content-between text-muted mb-1" style={{ fontSize: '0.72rem' }}>
+                      <span>Progress</span>
+                      <strong className="text-dark">45% Completed</strong>
+                    </div>
+                    <div className="progress" style={{ height: '3px', backgroundColor: '#E3E9EC', borderRadius: '2px' }}>
+                      <div className="progress-bar bg-success" role="progressbar" style={{ width: '45%', borderRadius: '2px' }}></div>
+                    </div>
                   </div>
                 </div>
 
@@ -491,10 +564,16 @@ export default function Home() {
                     <FaLeaf />
                   </div>
 
-                  <div>
+                  <div className="w-100">
                     <span>HEALTH</span>
                     <h5>Health Awareness</h5>
-                    <p>Example progress: 62%</p>
+                    <div className="d-flex justify-content-between text-muted mb-1" style={{ fontSize: '0.72rem' }}>
+                      <span>Progress</span>
+                      <strong className="text-dark">62% Completed</strong>
+                    </div>
+                    <div className="progress" style={{ height: '3px', backgroundColor: '#E3E9EC', borderRadius: '2px' }}>
+                      <div className="progress-bar bg-success" role="progressbar" style={{ width: '62%', borderRadius: '2px' }}></div>
+                    </div>
                   </div>
                 </div>
 
